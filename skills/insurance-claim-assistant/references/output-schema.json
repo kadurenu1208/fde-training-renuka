@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CoverageAnswer",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["claim_ref", "policy_number", "question", "decision", "decision_summary", "clause_citations",
+               "amounts", "open_questions", "escalation", "security_flags", "confidence", "skill_version"],
+  "properties": {
+    "claim_ref": {"type": ["string", "null"]},
+    "policy_number": {"type": ["string", "null"]},
+    "question": {"type": "string", "description": "The adjuster's question, restated in one line"},
+    "decision": {"enum": ["COVERED", "PARTIALLY_COVERED", "NOT_COVERED", "NEEDS_INFO", "ESCALATE", "UNSUPPORTED"]},
+    "decision_summary": {"type": "string", "description": "At most three sentences, plain language"},
+    "parts": {
+      "type": "array",
+      "description": "One entry per item or loss type when the answer differs between them",
+      "items": {
+        "type": "object",
+        "required": ["item", "decision", "reason", "clause_ids"],
+        "properties": {
+          "item": {"type": "string"},
+          "decision": {"enum": ["COVERED", "NOT_COVERED", "CAPPED", "NEEDS_INFO"]},
+          "claimed": {"type": ["number", "null"]},
+          "covered": {"type": ["number", "null"]},
+          "reason": {"type": "string"},
+          "clause_ids": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "clause_citations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["clause_id", "page", "quote", "effect"],
+        "properties": {
+          "clause_id": {"type": "string", "description": "As written in the policy, e.g. I.6.c(1) or NW-E04.3"},
+          "title": {"type": ["string", "null"]},
+          "page": {"type": ["integer", "null"]},
+          "quote": {"type": "string", "description": "Verbatim, shortest passage that supports the point"},
+          "effect": {"enum": ["grants", "excludes", "restores", "limits", "conditions", "defines"]}
+        }
+      }
+    },
+    "amounts": {
+      "type": ["object", "null"],
+      "properties": {
+        "currency": {"type": "string", "description": "ISO 4217"},
+        "claimed": {"type": ["number", "null"]},
+        "covered_before_deductible": {"type": ["number", "null"]},
+        "deductible": {"type": ["number", "null"]},
+        "payable_estimate": {"type": ["number", "null"]},
+        "basis": {"type": ["string", "null"], "description": "Replacement cost, actual cash value, agreed value; note what is still unknown"},
+        "workings": {"type": ["string", "null"]}
+      }
+    },
+    "open_questions": {
+      "type": "array",
+      "items": {"type": "object", "required": ["question", "why_it_matters"],
+                "properties": {"question": {"type": "string"}, "why_it_matters": {"type": "string"}}}
+    },
+    "escalation": {
+      "type": "object",
+      "required": ["required", "triggers"],
+      "properties": {
+        "required": {"type": "boolean"},
+        "triggers": {"type": "array", "items": {"type": "string"}},
+        "route_to": {"type": ["string", "null"]}
+      }
+    },
+    "security_flags": {"type": "array", "items": {"type": "string"},
+                       "description": "e.g. instructions embedded in a claim document"},
+    "skipped_sections": {"type": "array", "items": {"type": "string"}},
+    "confidence": {"enum": ["high", "medium", "low"]},
+    "skill_version": {"type": "string"}
+  }
+}
