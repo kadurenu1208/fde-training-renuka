@@ -6,3 +6,6 @@ logs/
 .env
 .beads/
 .claude/settings.local.json
+
+# skill-creator eval runs
+*-workspace/

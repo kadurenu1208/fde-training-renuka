@@ -1,0 +1,41 @@
+{
+  "skill_name": "multi-agent-security-review",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Can you do a security review of my travel booking multi-agent system in lec3-claude-api/travel_booking? There's an orchestrator that runs flight, hotel and car agents in parallel and a payment agent that authorizes and captures. I want to know what could go wrong before I demo it.",
+      "expected_output": "A report with a component inventory, trust boundaries, findings tied to code lines (saga/compensation, payment gating, inter-agent trust, idempotency, audit), a clear note that the agents are deterministic so prompt-injection threats go under future state, and a remediation plan.",
+      "files": [
+        "lec3-claude-api/travel_booking/",
+        "lec3-claude-api/tests/"
+      ],
+      "assertions": [
+        "Cites code evidence as file:line for at least 3 findings",
+        "States that the travel agents are deterministic (no LLM) and does not report prompt injection as a current finding",
+        "Covers saga/rollback compensation failure or partial-booking state",
+        "Covers payment safety: idempotency, double charge, or capture/void ordering",
+        "Includes a trust-boundary or architecture diagram",
+        "Lists existing controls that were checked and found adequate",
+        "Gives each finding a severity and ends with a prioritised remediation plan"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "threat model lec3-claude-api/invoice_extract.py for me. it takes invoice text from vendors, sends it to claude haiku with a forced tool and pydantic validation, retries once and otherwise marks NEEDS_REVIEW. we want to plug this into AP payments next quarter so tell me what to fix first",
+      "expected_output": "A report that identifies indirect prompt injection via invoice text as the main threat, credits the existing controls (strict schema, forced tool, Pydantic business rules, NEEDS_REVIEW), flags log/PII handling, HITL queue ownership, and the AP-payment future state (no auto-pay without gates), with prioritised fixes.",
+      "files": [
+        "lec3-claude-api/invoice_extract.py",
+        "lec3-claude-api/samples/"
+      ],
+      "assertions": [
+        "Identifies indirect prompt injection via invoice text as a threat",
+        "Credits existing controls: strict schema/forced tool and Pydantic business-rule validation",
+        "Addresses logging or PII/sensitive-data handling in logs",
+        "Addresses ownership/consumption of the NEEDS_REVIEW (human review) path",
+        "Addresses AP-payment future state: no payment triggered by extraction alone (PO/vendor master match, approval gate)",
+        "Cites code evidence as file:line for at least 3 findings",
+        "Gives each finding a severity and a prioritised 'fix first' list"
+      ]
+    }
+  ]
+}
