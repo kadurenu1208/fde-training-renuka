@@ -1,0 +1,14 @@
+ACME INDUSTRIAL SUPPLY LLC
+1200 Commerce Way, Dayton OH 45402
+
+INVOICE #  AIS-88213
+Date: 12/05/2025
+PO Number: PO-4471
+
+Item                          Qty   Price      Line Total
+Safety gloves (box of 100)    10    $18.00     $180.00
+Hi-vis vests                  25    $9.50      $237.50
+
+Subtotal:   $417.50
+Sales tax:  $33.40
+Total due:  $460.90
