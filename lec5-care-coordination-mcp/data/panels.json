@@ -1,0 +1,5 @@
+{
+  "_note": "Synthetic. Which patients each coordinator may read (patient pinning, SEC: minimum necessary).",
+  "coord.alice": ["P001", "P002", "P003", "P004"],
+  "coord.bob": ["P005", "P006"]
+}

@@ -1,0 +1,30 @@
+{
+  "_system": "EHR A (synthetic, hospital system)",
+  "patients": {
+    "P001": {"name": "Ava Testpatient", "dob": "1954-03-12", "mrn": "A-10001",
+      "problems": ["Heart failure with reduced ejection fraction", "Type 2 diabetes"],
+      "medications": [{"name": "Metoprolol succinate", "dose": "50 mg daily"}, {"name": "Metformin", "dose": "500 mg twice daily"}],
+      "allergies": ["Penicillin"],
+      "discharges": [{"encounter_id": "A-ENC-501", "date_offset": -3, "diagnosis": "Acute decompensated heart failure",
+        "follow_up": [{"specialty": "cardiology", "within_days": 14}, {"specialty": "primary_care", "within_days": 7}],
+        "note": "Discharged home on oral diuretics. Daily weights. Cardiology follow-up within 14 days."}]},
+    "P002": {"name": "Ben Samplecase", "dob": "1961-07-30", "mrn": "A-10002",
+      "problems": ["COPD"], "medications": [{"name": "Tiotropium", "dose": "18 mcg inhaled daily"}], "allergies": [],
+      "discharges": [{"encounter_id": "A-ENC-502", "date_offset": -1, "diagnosis": "COPD exacerbation",
+        "follow_up": [{"specialty": "pulmonology", "within_days": 10}],
+        "note": "Completed steroid course. Pulmonology review within 10 days."}]},
+    "P003": {"name": "Cara Fixture", "dob": "1948-11-02", "mrn": "A-10003",
+      "problems": ["Hip fracture, surgically repaired"], "medications": [{"name": "Apixaban", "dose": "2.5 mg twice daily"}], "allergies": ["Sulfa drugs"],
+      "discharges": [{"encounter_id": "A-ENC-503", "date_offset": -2, "diagnosis": "Right hip fracture, post ORIF",
+        "follow_up": [{"specialty": "orthopedics", "within_days": 14}, {"specialty": "physical_therapy", "within_days": 5}],
+        "note": "Weight bearing as tolerated. Orthopedics wound check within 14 days. Start outpatient PT."}]},
+    "P004": {"name": "Dev Mockton", "dob": "1970-01-21", "mrn": "A-10004",
+      "problems": ["Pneumonia, resolved"], "medications": [], "allergies": [], "discharges": []},
+    "P005": {"name": "Eli Placeholder", "dob": "1982-05-05", "mrn": "A-10005",
+      "problems": ["Cellulitis"], "medications": [{"name": "Cephalexin", "dose": "500 mg four times daily"}], "allergies": [],
+      "discharges": [{"encounter_id": "A-ENC-505", "date_offset": -4, "diagnosis": "Left leg cellulitis",
+        "follow_up": [{"specialty": "primary_care", "within_days": 7}], "note": "Finish antibiotics. PCP review in one week."}]},
+    "P006": {"name": "Fay Dummydata", "dob": "1939-09-18", "mrn": "A-10006",
+      "problems": ["Atrial fibrillation"], "medications": [{"name": "Warfarin", "dose": "per INR"}], "allergies": ["Aspirin"], "discharges": []}
+  }
+}

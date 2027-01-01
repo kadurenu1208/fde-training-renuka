@@ -1,0 +1,5 @@
+{
+  "_note": "Synthetic stand-in for the per-user OAuth token vault. Tokens are fake. Never returned by any tool.",
+  "coord.alice": {"ehr_a": "tokA-alice-7f3a", "ehr_b": "tokB-alice-19cd", "sched_x": "tokX-alice-55e1", "sched_y": "tokY-alice-a0b2", "sched_z": "tokZ-alice-c4d8", "referral": "tokR-alice-e9f0"},
+  "coord.bob":   {"ehr_a": "tokA-bob-2b6e",   "ehr_b": "tokB-bob-8d41",   "sched_x": "tokX-bob-31aa",   "sched_y": "tokY-bob-77c3",   "sched_z": "tokZ-bob-0e9f",   "referral": "tokR-bob-6a12"}
+}

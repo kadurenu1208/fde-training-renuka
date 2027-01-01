@@ -1,0 +1,15 @@
+{
+  "_note": "Synthetic slots for three scheduling systems. day_offset is days from today.",
+  "sched_x": {"name": "Scheduling X (hospital outpatient)", "slots": [
+    {"id": "X-101", "specialty": "cardiology", "provider": "Dr. Heartwell", "location": "Main Campus", "day_offset": 5, "time": "09:00", "minutes": 30},
+    {"id": "X-102", "specialty": "cardiology", "provider": "Dr. Heartwell", "location": "Main Campus", "day_offset": 12, "time": "14:30", "minutes": 30},
+    {"id": "X-103", "specialty": "pulmonology", "provider": "Dr. Breathe", "location": "Main Campus", "day_offset": 6, "time": "10:00", "minutes": 30},
+    {"id": "X-104", "specialty": "orthopedics", "provider": "Dr. Bone", "location": "Main Campus", "day_offset": 9, "time": "11:15", "minutes": 20}]},
+  "sched_y": {"name": "Scheduling Y (cardiology group)", "slots": [
+    {"id": "Y-201", "specialty": "cardiology", "provider": "Dr. Rhythm", "location": "Westside Clinic", "day_offset": 3, "time": "08:30", "minutes": 40},
+    {"id": "Y-202", "specialty": "cardiology", "provider": "Dr. Rhythm", "location": "Westside Clinic", "day_offset": 20, "time": "13:00", "minutes": 40}]},
+  "sched_z": {"name": "Scheduling Z (community practices)", "slots": [
+    {"id": "Z-301", "specialty": "primary_care", "provider": "Dr. Family", "location": "Northside Practice", "day_offset": 2, "time": "15:00", "minutes": 20},
+    {"id": "Z-302", "specialty": "physical_therapy", "provider": "PT Team", "location": "Northside Practice", "day_offset": 4, "time": "09:30", "minutes": 45},
+    {"id": "Z-303", "specialty": "cardiology", "provider": "Dr. Valve", "location": "Northside Practice", "day_offset": 8, "time": "10:45", "minutes": 30}]}
+}
