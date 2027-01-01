@@ -1,0 +1,6 @@
+# Changes to a skill need its owner's approval. In a real team the second owner would be the domain lead
+# (UM clinical lead for prior auth, claims SME for insurance) and compliance for decision rules.
+/skills/                                   @kadurenu1208
+/skills/prior-auth-reviewer/registry.yaml  @kadurenu1208
+/skills/prior-auth-reviewer/references/decision-rules.md  @kadurenu1208
+/skills/pa-criteria-recommender/           @kadurenu1208

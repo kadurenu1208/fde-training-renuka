@@ -1,0 +1,21 @@
+# Prompt registry: approved versions of the prior-authorization skills.
+# A change to any skill needs a PR that bumps its version here, passing regression evals and approval
+# (see references/governance.md). Every determination records the versions it actually used.
+registry_version: 1
+skills:
+  prior-auth-reviewer:
+    version: 1.0.0
+    approved_by: [skill-owner, um-clinical-lead]
+    approved_on: 2027-01-01
+  pa-patient-record-examiner:
+    version: 1.0.0
+    approved_by: [skill-owner, um-clinical-lead]
+    approved_on: 2027-01-01
+  pa-payer-policy-analyst:
+    version: 1.0.0
+    approved_by: [skill-owner, um-clinical-lead]
+    approved_on: 2027-01-01
+  pa-criteria-recommender:
+    version: 1.0.0
+    approved_by: [skill-owner, um-clinical-lead, compliance]
+    approved_on: 2027-01-01

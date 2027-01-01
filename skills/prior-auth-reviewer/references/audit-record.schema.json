@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PriorAuthAuditRecord",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["request_id", "received_at", "urgency", "decision_due_by", "service", "policy", "recommendation",
+               "criteria_results", "security_flags", "skill_versions", "registry_match", "inputs", "reviewed_at"],
+  "properties": {
+    "request_id": {"type": "string"},
+    "received_at": {"type": "string", "format": "date-time"},
+    "urgency": {"enum": ["standard", "expedited"]},
+    "decision_due_by": {"type": "string", "format": "date-time"},
+    "service": {"type": "object", "properties": {"code": {"type": "string"}, "description": {"type": "string"},
+                                                 "diagnosis_codes": {"type": "array", "items": {"type": "string"}}}},
+    "policy": {"type": "object", "properties": {"id": {"type": "string"}, "title": {"type": "string"},
+                                                "effective_date": {"type": ["string", "null"]}}},
+    "recommendation": {"enum": ["APPROVE", "PEND_FOR_INFO", "REFER_TO_CLINICAL_REVIEWER"]},
+    "pathway": {"type": ["string", "null"], "description": "Which criteria pathway was used, e.g. standard or red-flag"},
+    "supervisor_override": {"type": ["string", "null"], "description": "If the supervisor changed the recommender's output, why"},
+    "criteria_results": {
+      "type": "array",
+      "items": {"type": "object", "required": ["criterion_id", "status"],
+                "properties": {"criterion_id": {"type": "string"},
+                               "status": {"enum": ["MET", "NOT_MET", "INSUFFICIENT_EVIDENCE", "NOT_APPLICABLE"]},
+                               "policy_quote": {"type": "string"}, "chart_evidence": {"type": "array", "items": {"type": "string"}}}}
+    },
+    "information_requested": {"type": "array", "items": {"type": "string"}},
+    "security_flags": {"type": "array", "items": {"type": "string"}},
+    "skill_versions": {"type": "object", "additionalProperties": {"type": "string"},
+                       "description": "skill name -> version actually used"},
+    "registry_match": {"type": "boolean", "description": "true if every version used matches registry.yaml"},
+    "inputs": {"type": "array", "items": {"type": "object", "properties": {"file": {"type": "string"}, "sha256": {"type": "string"}}}},
+    "reviewed_at": {"type": "string", "format": "date-time"}
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "fde-training-renuka",
+  "version": "1.0.0",
+  "description": "FDE cohort skills (Claude Code) with an npx installer",
+  "license": "MIT",
+  "bin": {
+    "fde-training-renuka": "bin/install-skills.js"
+  },
+  "files": [
+    "bin/",
+    "skills/"
+  ],
+  "engines": {
+    "node": ">=18"
+  }
+}

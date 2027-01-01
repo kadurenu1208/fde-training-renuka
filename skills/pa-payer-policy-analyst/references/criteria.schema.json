@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PolicyCriteria",
+  "type": "object",
+  "required": ["request_id", "policy", "pathways", "criteria", "exclusions", "documentation_required", "ambiguities",
+               "skill_version"],
+  "properties": {
+    "request_id": {"type": "string"},
+    "policy": {"type": "object", "required": ["id", "title"],
+      "properties": {"id": {"type": "string"}, "title": {"type": "string"}, "effective_date": {"type": ["string", "null"]},
+                     "status": {"enum": ["active", "retired", "future", "unknown"]}, "location": {"type": "string"}}},
+    "pathways": {"type": "array", "description": "Each pathway is a complete route to approval",
+      "items": {"type": "object", "required": ["name", "logic"],
+                "properties": {"name": {"type": "string"}, "logic": {"type": "string", "description": "e.g. ALL_OF(C1,C2,C3) or C1 AND ANY_OF(C4,C5)"}}}},
+    "criteria": {"type": "array", "items": {"type": "object", "required": ["id", "text", "quote"],
+      "properties": {"id": {"type": "string"}, "text": {"type": "string", "description": "Checkable restatement"},
+                     "quote": {"type": "string"}, "section": {"type": "string"},
+                     "time_window": {"type": ["string", "null"]}}}},
+    "exclusions": {"type": "array", "items": {"type": "object", "required": ["id", "text", "quote"],
+      "properties": {"id": {"type": "string"}, "text": {"type": "string"}, "quote": {"type": "string"}}}},
+    "documentation_required": {"type": "array", "items": {"type": "string"}},
+    "approval_duration": {"type": ["string", "null"]},
+    "ambiguities": {"type": "array", "items": {"type": "string"}},
+    "skill_version": {"type": "string"}
+  }
+}

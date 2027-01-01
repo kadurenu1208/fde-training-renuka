@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CriteriaRecommendation",
+  "type": "object",
+  "required": ["request_id", "criteria_results", "pathways", "exclusions_triggered", "recommendation", "rationale",
+               "information_requested", "skill_version"],
+  "properties": {
+    "request_id": {"type": "string"},
+    "criteria_results": {"type": "array", "items": {"type": "object", "required": ["criterion_id", "status", "reason"],
+      "properties": {"criterion_id": {"type": "string"},
+                     "status": {"enum": ["MET", "NOT_MET", "INSUFFICIENT_EVIDENCE", "NOT_APPLICABLE"]},
+                     "policy_quote": {"type": "string"}, "chart_evidence": {"type": "array", "items": {"type": "string"}},
+                     "reason": {"type": "string"}}}},
+    "pathways": {"type": "array", "items": {"type": "object", "required": ["name", "complete"],
+      "properties": {"name": {"type": "string"}, "complete": {"type": "boolean"}, "note": {"type": "string"}}}},
+    "exclusions_triggered": {"type": "array", "items": {"type": "string"}},
+    "recommendation": {"enum": ["APPROVE", "PEND_FOR_INFO", "REFER_TO_CLINICAL_REVIEWER"]},
+    "rationale": {"type": "string"},
+    "information_requested": {"type": "array", "items": {"type": "string"}},
+    "skill_version": {"type": "string"}
+  }
+}
