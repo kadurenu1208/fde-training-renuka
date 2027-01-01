@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "claims-data-mcp/get_document_text.input",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "claim_number",
+    "document_id",
+    "page_from",
+    "page_to"
+  ],
+  "properties": {
+    "claim_number": {
+      "type": "string",
+      "pattern": "^CLM-[0-9]{4}-[0-9]{6}$"
+    },
+    "document_id": {
+      "type": "string",
+      "pattern": "^DOC-[0-9]{8}$"
+    },
+    "page_from": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 200
+    },
+    "page_to": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 200,
+      "description": "Inclusive; page_to - page_from + 1 <= 50 (checked by the server)"
+    },
+    "party_names": {
+      "type": "string",
+      "enum": [
+        "as_is",
+        "role_labels"
+      ],
+      "default": "as_is"
+    }
+  }
+}

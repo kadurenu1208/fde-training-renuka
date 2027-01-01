@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "claims-data-mcp/get_document_text.output",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "claim_number",
+    "document_id",
+    "page_count",
+    "pages",
+    "truncated",
+    "next_page",
+    "masking"
+  ],
+  "properties": {
+    "claim_number": {
+      "type": "string",
+      "pattern": "^CLM-[0-9]{4}-[0-9]{6}$"
+    },
+    "document_id": {
+      "type": "string",
+      "pattern": "^DOC-[0-9]{8}$"
+    },
+    "page_count": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "pages": {
+      "type": "array",
+      "maxItems": 50,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "document_id",
+          "page",
+          "source",
+          "trust",
+          "masked",
+          "text",
+          "withheld",
+          "withheld_reason",
+          "chars_truncated"
+        ],
+        "properties": {
+          "document_id": {
+            "type": "string",
+            "pattern": "^DOC-[0-9]{8}$"
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "source": {
+            "type": "string",
+            "const": "claim_document"
+          },
+          "trust": {
+            "type": "string",
+            "const": "untrusted"
+          },
+          "masked": {
+            "type": "boolean",
+            "const": true
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 20000,
+            "description": "\"[PAGE_WITHHELD]\" when withheld"
+          },
+          "withheld": {
+            "type": "boolean"
+          },
+          "withheld_reason": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "low_ocr_confidence",
+              "masking_error",
+              null
+            ]
+          },
+          "ocr_confidence": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 1
+          },
+          "chars_truncated": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "truncated": {
+      "type": "boolean",
+      "description": "true when the 200,000-character call cap stopped output early"
+    },
+    "next_page": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1
+    },
+    "masking": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "masks_applied",
+        "masking_incomplete"
+      ],
+      "properties": {
+        "masks_applied": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "masking_incomplete": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

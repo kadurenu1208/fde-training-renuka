@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "claims-data-mcp/get_claim_dates.output",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "claims"
+  ],
+  "properties": {
+    "claims": {
+      "type": "array",
+      "maxItems": 100,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "claim_number",
+          "found",
+          "jurisdiction_state",
+          "line_of_business",
+          "loss_date",
+          "reported_at",
+          "acknowledged_at",
+          "decision_recorded_at",
+          "claim_status",
+          "current_queue"
+        ],
+        "properties": {
+          "claim_number": {
+            "type": "string",
+            "pattern": "^CLM-[0-9]{4}-[0-9]{6}$"
+          },
+          "found": {
+            "type": "boolean"
+          },
+          "jurisdiction_state": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[A-Z]{2}$"
+          },
+          "line_of_business": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "CGL",
+              "PROP",
+              "AUTO",
+              "WC",
+              null
+            ]
+          },
+          "loss_date": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "reported_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "acknowledged_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "decision_recorded_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "claim_status": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "open",
+              "closed",
+              "reopened",
+              null
+            ]
+          },
+          "current_queue": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "NEW",
+              "AI_TRIAGE",
+              "MANUAL_TRIAGE",
+              "ASSIGNED",
+              null
+            ]
+          }
+        }
+      }
+    }
+  }
+}

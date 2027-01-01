@@ -1,0 +1,42 @@
+# Claims Data MCP server, lab. Implements: SEC-21, SEC-22, SEC-23 (T-031).
+#   ./scripts/init_secrets.sh            # once: random signing keys in ./secrets (git-ignored)
+#   docker compose up --build -d
+#   curl http://127.0.0.1:8000/health
+#   uv run python scripts/demo.py        # end-to-end demo over Streamable HTTP
+#   docker compose down -v               # also deletes the data volume (fresh seed next time)
+name: cdm-lab
+
+services:
+  claims-data-mcp:
+    build: .
+    image: claims-data-mcp:lab
+    ports: ["127.0.0.1:8000:8000"]      # host side bound to loopback only (SEC-22)
+    environment:
+      CDM_DB_PATH: /data/claims.db
+      CDM_CALLER_KEY_FILE: /run/secrets/caller_jwt_key
+      CDM_APPROVER_KEY_FILE: /run/secrets/approver_jwt_key
+      CDM_ALLOWED_HOSTS: "127.0.0.1:*,localhost:*,claims-data-mcp:*"
+      CDM_ALLOWED_ORIGINS: ""           # no browser origin is allowed
+    secrets: [caller_jwt_key, approver_jwt_key]
+    volumes: ["cdm-data:/data"]
+    read_only: true
+    tmpfs: ["/tmp:size=16m,mode=1777"]
+    user: "10001:10001"
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    ulimits: {core: 0}
+    mem_limit: 256m
+    cpus: 0.5
+    pids_limit: 128
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=2)"]
+      interval: 10s
+      timeout: 3s
+      retries: 6
+
+secrets:
+  caller_jwt_key: {file: ./secrets/caller_jwt_key}
+  approver_jwt_key: {file: ./secrets/approver_jwt_key}
+
+volumes:
+  cdm-data: {}

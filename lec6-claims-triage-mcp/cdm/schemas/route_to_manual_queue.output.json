@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "claims-data-mcp/route_to_manual_queue.output",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "claim_number",
+    "run_id",
+    "queue",
+    "result",
+    "routed_at",
+    "legacy_reference"
+  ],
+  "properties": {
+    "claim_number": {
+      "type": "string",
+      "pattern": "^CLM-[0-9]{4}-[0-9]{6}$"
+    },
+    "run_id": {
+      "type": "string",
+      "pattern": "^(run|dlq)_[A-Za-z0-9-]{6,64}$"
+    },
+    "queue": {
+      "type": "string",
+      "const": "MANUAL_TRIAGE"
+    },
+    "result": {
+      "type": "string",
+      "enum": [
+        "routed",
+        "already_routed"
+      ]
+    },
+    "routed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "legacy_reference": {
+      "type": "string",
+      "maxLength": 64
+    }
+  }
+}

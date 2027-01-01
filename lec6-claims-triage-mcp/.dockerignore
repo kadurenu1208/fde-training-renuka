@@ -1,0 +1,8 @@
+.venv
+secrets
+tests
+scripts
+**/__pycache__
+*.db
+.pytest_cache
+README.md

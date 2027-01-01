@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "claims-data-mcp/list_new_claims.output",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "claims",
+    "next_cursor",
+    "as_of"
+  ],
+  "properties": {
+    "claims": {
+      "type": "array",
+      "maxItems": 500,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "claim_number",
+          "created_at",
+          "line_of_business"
+        ],
+        "properties": {
+          "claim_number": {
+            "type": "string",
+            "pattern": "^CLM-[0-9]{4}-[0-9]{6}$"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "line_of_business": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "CGL",
+              "PROP",
+              "AUTO",
+              "WC",
+              null
+            ]
+          }
+        }
+      }
+    },
+    "next_cursor": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "as_of": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

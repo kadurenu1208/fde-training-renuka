@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "claims-data-mcp/prepare_writeback.output",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "approval_token",
+    "token_expires_at",
+    "claim_number",
+    "package_version",
+    "idempotency_key",
+    "payload_sha256",
+    "legacy_record_version",
+    "preview",
+    "revoked_tokens"
+  ],
+  "properties": {
+    "approval_token": {
+      "type": "string",
+      "pattern": "^cwt_[A-Za-z0-9_-]{43}$",
+      "description": "Returned once; only its SHA-256 is stored"
+    },
+    "token_expires_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "claim_number": {
+      "type": "string",
+      "pattern": "^CLM-[0-9]{4}-[0-9]{6}$"
+    },
+    "package_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "idempotency_key": {
+      "type": "string",
+      "pattern": "^CLM-[0-9]{4}-[0-9]{6}:[0-9]+$"
+    },
+    "payload_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "legacy_record_version": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "preview": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "field",
+          "current",
+          "proposed"
+        ],
+        "properties": {
+          "field": {
+            "type": "string",
+            "enum": [
+              "triage_summary",
+              "coverage_indication",
+              "assignment",
+              "next_actions"
+            ]
+          },
+          "current": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Masked"
+          },
+          "proposed": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "revoked_tokens": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Earlier unused tokens for this claim and version that were revoked"
+    }
+  }
+}

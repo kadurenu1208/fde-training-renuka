@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "claims-data-mcp/get_prior_claims.input",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "claim_number"
+  ],
+  "properties": {
+    "claim_number": {
+      "type": "string",
+      "pattern": "^CLM-[0-9]{4}-[0-9]{6}$"
+    },
+    "lookback_months": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 60,
+      "default": 36
+    }
+  }
+}

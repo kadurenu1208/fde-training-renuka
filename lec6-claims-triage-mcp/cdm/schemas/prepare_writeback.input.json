@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "claims-data-mcp/prepare_writeback.input",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "claim_number",
+    "package_version",
+    "payload",
+    "approver_assertion"
+  ],
+  "properties": {
+    "claim_number": {
+      "type": "string",
+      "pattern": "^CLM-[0-9]{4}-[0-9]{6}$"
+    },
+    "package_version": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000
+    },
+    "payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "summary",
+        "coverage_indication",
+        "assignment",
+        "next_actions",
+        "package_hash"
+      ],
+      "properties": {
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "coverage_indication": {
+          "type": "string",
+          "enum": [
+            "appears_covered",
+            "possible_exclusion",
+            "appears_not_covered",
+            "cannot_determine"
+          ]
+        },
+        "assignment": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9_]{1,39}$",
+          "description": "Must also be in the configured assignment list"
+        },
+        "next_actions": {
+          "type": "array",
+          "maxItems": 10,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          }
+        },
+        "package_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "approver_assertion": {
+      "type": "string",
+      "maxLength": 4096,
+      "pattern": "^[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+$"
+    }
+  }
+}

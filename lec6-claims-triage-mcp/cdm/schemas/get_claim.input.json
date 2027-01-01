@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "claims-data-mcp/get_claim.input",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "claim_number",
+    "view"
+  ],
+  "properties": {
+    "claim_number": {
+      "type": "string",
+      "pattern": "^CLM-[0-9]{4}-[0-9]{6}$"
+    },
+    "view": {
+      "type": "string",
+      "enum": [
+        "routing",
+        "full"
+      ]
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "claims-data-mcp/commit_writeback.input",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "approval_token",
+    "approver_assertion"
+  ],
+  "properties": {
+    "approval_token": {
+      "type": "string",
+      "pattern": "^cwt_[A-Za-z0-9_-]{43}$"
+    },
+    "approver_assertion": {
+      "type": "string",
+      "maxLength": 4096,
+      "pattern": "^[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+$"
+    }
+  }
+}

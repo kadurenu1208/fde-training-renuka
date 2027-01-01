@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "claims-data-mcp/list_documents.output",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "claim_number",
+    "documents",
+    "next_cursor",
+    "masking"
+  ],
+  "properties": {
+    "claim_number": {
+      "type": "string",
+      "pattern": "^CLM-[0-9]{4}-[0-9]{6}$"
+    },
+    "documents": {
+      "type": "array",
+      "maxItems": 100,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "document_id",
+          "file_name",
+          "mime_type",
+          "page_count",
+          "size_bytes",
+          "received_at",
+          "availability"
+        ],
+        "properties": {
+          "document_id": {
+            "type": "string",
+            "pattern": "^DOC-[0-9]{8}$"
+          },
+          "file_name": {
+            "type": "string",
+            "maxLength": 255,
+            "description": "Masked"
+          },
+          "title": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 200,
+            "description": "Masked"
+          },
+          "legacy_type": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 64
+          },
+          "mime_type": {
+            "type": "string",
+            "enum": [
+              "application/pdf",
+              "image/jpeg",
+              "image/png",
+              "image/tiff",
+              "text/plain",
+              "application/octet-stream"
+            ],
+            "description": "Lab deviation: application/octet-stream reports a withheld_unsupported_type document (spec enum had no value for it)"
+          },
+          "page_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "size_bytes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "received_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "availability": {
+            "type": "string",
+            "enum": [
+              "available",
+              "withheld_oversized",
+              "withheld_card_data",
+              "withheld_unsupported_type"
+            ]
+          }
+        }
+      }
+    },
+    "next_cursor": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "masking": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "masks_applied",
+        "masking_incomplete"
+      ],
+      "properties": {
+        "masks_applied": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "masking_incomplete": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

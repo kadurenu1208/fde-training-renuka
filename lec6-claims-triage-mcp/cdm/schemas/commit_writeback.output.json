@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "claims-data-mcp/commit_writeback.output",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "result",
+    "replayed",
+    "claim_number",
+    "package_version",
+    "idempotency_key",
+    "legacy_reference",
+    "committed_at",
+    "legacy_record_version_after"
+  ],
+  "properties": {
+    "result": {
+      "type": "string",
+      "const": "committed"
+    },
+    "replayed": {
+      "type": "boolean",
+      "description": "true when the original receipt is returned without a new write"
+    },
+    "claim_number": {
+      "type": "string",
+      "pattern": "^CLM-[0-9]{4}-[0-9]{6}$"
+    },
+    "package_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "idempotency_key": {
+      "type": "string",
+      "pattern": "^CLM-[0-9]{4}-[0-9]{6}:[0-9]+$"
+    },
+    "legacy_reference": {
+      "type": "string",
+      "maxLength": 64
+    },
+    "committed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "legacy_record_version_after": {
+      "type": "integer",
+      "minimum": 1
+    }
+  }
+}

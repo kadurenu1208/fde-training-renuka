@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "claims-data-mcp/list_new_claims.input",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "since"
+  ],
+  "properties": {
+    "since": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Inclusive lower bound; not older than 7 days, not in the future (SEC-09)"
+    },
+    "limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 500,
+      "default": 100
+    },
+    "cursor": {
+      "type": "string",
+      "maxLength": 512,
+      "pattern": "^[A-Za-z0-9_-]+$"
+    }
+  }
+}

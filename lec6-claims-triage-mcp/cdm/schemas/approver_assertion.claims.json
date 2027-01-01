@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "claims-data-mcp/approver_assertion.claims",
+  "type": "object",
+  "required": [
+    "iss",
+    "aud",
+    "sub",
+    "roles",
+    "auth_time",
+    "iat",
+    "exp"
+  ],
+  "properties": {
+    "iss": {
+      "type": "string"
+    },
+    "aud": {
+      "const": "claims-data-mcp"
+    },
+    "sub": {
+      "type": "string",
+      "maxLength": 128
+    },
+    "roles": {
+      "type": "array",
+      "contains": {
+        "enum": [
+          "adjuster",
+          "supervisor"
+        ]
+      }
+    },
+    "auth_time": {
+      "type": "integer"
+    },
+    "iat": {
+      "type": "integer"
+    },
+    "exp": {
+      "type": "integer",
+      "description": "exp - iat <= 300"
+    }
+  }
+}
