@@ -1,0 +1,8 @@
+Returns assistant — brief from the client call (synthetic)
+
+Northwind Outfitters (online apparel, ~40k orders/month, US + EU customers) wants an AI assistant on the website
+that handles return requests. Customers chat with it, it checks the order, tells them if the item is returnable
+(30 days, unworn, tags on; final-sale items never), creates the return label and issues the refund.
+To make refunds instant, the assistant should store customers' card numbers from the order so it can refund
+straight to the card. It must be 100% accurate. Returns over $500 should go to a human.
+The ops team wants a daily report of reasons for returns.

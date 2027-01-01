@@ -1,0 +1,16 @@
+{
+  "skill_name": "<skill-name>",
+  "evals": [
+    {
+      "id": 0,
+      "name": "<short-descriptive-name>",
+      "prompt": "<what a real user would type, with file names and some context>",
+      "files": ["evals/files/<synthetic input>"],
+      "expected_output": "<what a correct result contains, including how it handles the trap>",
+      "assertions": [
+        "<objectively checkable statement that plain Claude is likely to miss>",
+        "<another>"
+      ]
+    }
+  ]
+}

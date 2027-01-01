@@ -9,3 +9,7 @@ logs/
 
 # skill-creator eval runs
 *-workspace/
+
+# Installed skills (copies; sources live in skills/ or upstream repos)
+.claude/skills/
+.claude/settings.local.json

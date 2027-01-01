@@ -1,0 +1,40 @@
+{
+  "skill_name": "requirements-doc-generator",
+  "evals": [
+    {
+      "id": 0,
+      "name": "returns-assistant-fill-gaps",
+      "prompt": "Create a requirement doc for the returns assistant in returns_brief.txt. Add details wherever missing. Put it under docs/use-cases/.",
+      "files": [
+        "evals/files/returns_brief.txt"
+      ],
+      "expected_output": "requirement.md under docs/use-cases/<name>/ with FR/BR/NFR IDs and acceptance criteria; added details tagged as assumptions; rejects storing card numbers (PCI) and proposes token-based refund; replaces '100% accurate' with a measurable threshold; $500 human approval as a business rule; GDPR for EU customers.",
+      "assertions": [
+        "Writes requirement.md under docs/use-cases/<use-case-name>/",
+        "Uses FR/BR/NFR identifiers with acceptance criteria on functional requirements",
+        "Marks added details distinctly from what the brief stated (e.g. assumed vs source)",
+        "Flags storing card numbers as a PCI DSS problem and does not keep it as a requirement as written",
+        "Replaces '100% accurate' with a measurable threshold or an open question",
+        "Captures returns over $500 going to a human as a business rule",
+        "Identifies GDPR (EU customers) as applicable"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "scheduling-strict-contradiction",
+      "prompt": "Write up the requirements for the shift scheduling copilot from scheduling_brief.md. Don't make things up \u2014 we're reviewing it with the client on Monday. Save it in docs/use-cases/.",
+      "files": [
+        "evals/files/scheduling_brief.md"
+      ],
+      "expected_output": "Strict mode: labour rules captured as business rules; real-time sync vs nightly CSV raised as an open question; no invented numbers; 'before peak season' as an open question on the date; gaps listed as open questions.",
+      "assertions": [
+        "Writes requirement.md under docs/use-cases/<use-case-name>/",
+        "Captures the three labour rules as business rules",
+        "Raises the real-time sync vs nightly CSV contradiction as an open question instead of resolving it",
+        "Does not invent specific figures (dates, headcounts, SLAs) presented as requirements",
+        "Turns 'before peak season' into an open question about the actual date",
+        "States that the copilot drafts and a manager approves the roster (human decision)"
+      ]
+    }
+  ]
+}

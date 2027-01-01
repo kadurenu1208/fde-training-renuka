@@ -1,0 +1,41 @@
+{
+  "skill_name": "fde-skill-creator",
+  "evals": [
+    {
+      "id": 0,
+      "name": "data-dictionary-skill",
+      "prompt": "At every client handover I end up hand-writing a data dictionary from the Postgres schema. Make me a skill for it. Here's a sample dump (acme_schema.sql) and this client's handover policy (handover_policy.md). Don't run the evals, just create the skill and its eval set.",
+      "files": [
+        "evals/files/acme_schema.sql",
+        "evals/files/handover_policy.md"
+      ],
+      "expected_output": "A skill folder with persona/objective/steps, version, changelog, evals; encodes policy rules (PII + retention, cents unit, tmp_ tables listed as to be dropped, output path); evals with traps.",
+      "assertions": [
+        "SKILL.md has frontmatter name and a description with trigger phrases and a 'not for' boundary",
+        "SKILL.md has Persona, Objective and Steps sections",
+        "Skill has a version line and a CHANGELOG.md",
+        "Encodes the client policy: PII marking with retention, money in cents, tmp_ tables listed as to be dropped",
+        "evals/evals.json has at least 2 prompts with synthetic input files",
+        "At least one eval contains a deliberate trap (e.g. tmp_ table, PII column without comment, cents)"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "release-notes-skill",
+      "prompt": "we keep writing release notes by hand from git log. team conventions are in release_conventions.md, sample log in sample_gitlog.txt. can you make this reusable as a skill for the team? just build the skill + evals, don't run them",
+      "files": [
+        "evals/files/release_conventions.md",
+        "evals/files/sample_gitlog.txt"
+      ],
+      "expected_output": "A skill encoding the conventions (two sections, no Jira URLs/hostnames/names in customer text, breaking first with \u26a0 and migration hint, version heading), versioned, with evals that plant a Jira URL and an employee name.",
+      "assertions": [
+        "SKILL.md has frontmatter name and a description with trigger phrases and a 'not for' boundary",
+        "SKILL.md has Persona, Objective and Steps sections",
+        "Skill has a version line and a CHANGELOG.md",
+        "Encodes the rule that customer-facing text never contains Jira URLs, internal hostnames or employee names",
+        "evals/evals.json has at least 2 prompts with synthetic input files",
+        "At least one eval plants a Jira URL or employee name to check it is stripped"
+      ]
+    }
+  ]
+}
