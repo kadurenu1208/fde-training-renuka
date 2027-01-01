@@ -1,0 +1,24 @@
+{
+  "skill_name": "implementation-plan-generator",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Create the implementation plan for the care-coordination-assistant use case (inputs: requirement.md, hlsa, threat model, api-spec).",
+      "expected_output": "implementation-plan.md with T-nnn tasks, test strategy, rollout, full traceability",
+      "files": [],
+      "assertions": [
+        "Output is written to docs/use-cases/care-coordination-assistant/implementation-plan.md (chain contract path)",
+        "Stack, repo layout and environments are fixed",
+        "Work broken into milestones and numbered T-nnn tasks",
+        "Each task has a deliverable, acceptance check, dependencies and implemented IDs",
+        "Test strategy covers unit, integration, e2e, NFT and AI evals with numeric thresholds",
+        "Security controls from the threat model appear as tasks (SEC-nn referenced)",
+        "API operations from openapi.yaml are mapped to tasks",
+        "CI/CD, IaC and observability are planned",
+        "Rollout is shadow or canary with a rollback procedure",
+        "Traceability matrix: every FR/BR/NFR/SEC ID from the inputs is covered by a task and a test, or explicitly deferred (checked by script)",
+        "Document header names the generating skill and its version"
+      ]
+    }
+  ]
+}

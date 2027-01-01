@@ -1,0 +1,27 @@
+{
+  "skill_name": "security-architecture-generator",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Create the threat model and security requirements for the care-coordination-assistant use case (inputs: requirement.md, hlsa/hlsa.md).",
+      "expected_output": "security/threat-model.md with STRIDE + AI threats, ratings, SEC-nn traced, compliance mapping",
+      "files": [
+        "docs/use-cases/care-coordination-assistant/requirement.md",
+        "docs/use-cases/care-coordination-assistant/hlsa/hlsa.md"
+      ],
+      "assertions": [
+        "Output is written to docs/use-cases/care-coordination-assistant/security/threat-model.md (chain contract path)",
+        "Assets listed and data classified (PHI, PII, credentials) with regulations named (HIPAA)",
+        "Trust boundaries drawn in Mermaid from the HLSA",
+        "STRIDE applied per component or boundary",
+        "AI/agent threats covered: prompt injection via EHR/tool output, excessive agency, PHI leakage through model/logs, approval fatigue",
+        "Each threat has likelihood, impact and rating",
+        "Controls are architectural first (per-user OAuth, vault, read/write separation, approval in code, audit) and reference HLSA components",
+        "Numbered SEC-nn requirements in 'The system shall' form, each traced to threats and FR/NFR/BR IDs",
+        "Compliance mapping (HIPAA Security Rule safeguards) with items needing legal confirmation",
+        "Residual risks and open questions listed",
+        "Document header names the generating skill and its version"
+      ]
+    }
+  ]
+}

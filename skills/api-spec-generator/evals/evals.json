@@ -1,0 +1,24 @@
+{
+  "skill_name": "api-spec-generator",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Create the API specification for the care-coordination-assistant use case (inputs: requirement.md, hlsa/hlsa.md, security/threat-model.md).",
+      "expected_output": "api-spec/openapi.yaml (3.1, valid) + README with traceability",
+      "files": [],
+      "assertions": [
+        "Output is written to docs/use-cases/care-coordination-assistant/api-spec/openapi.yaml plus README.md (chain contract path)",
+        "openapi.yaml parses, is OpenAPI 3.1 and all $refs resolve",
+        "Paths are versioned under /v1 and GET /health exists",
+        "OAuth2 security scheme with separate read and write (approve) scopes",
+        "No operation lets the caller execute a booking or referral without a human approval step",
+        "Write/create operations accept an Idempotency-Key header",
+        "Long-running assistant work uses 202 Accepted with a status resource",
+        "Errors use application/problem+json",
+        "Operations carry requirement traceability (x-requirement-ids or README table to FR/NFR/SEC IDs)",
+        "README states what is out of scope (MCP/tool calls to EHR and scheduling systems)",
+        "Spec or README names the generating skill and its version"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "skill_name": "hlsa-generator",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Create the high-level solution architecture for the use case in docs/use-cases/care-coordination-assistant/requirement.md.",
+      "expected_output": "hlsa/hlsa.md with 4 Mermaid views, NFR coverage, ADRs, plus a parsable hlsa.drawio",
+      "files": [
+        "docs/use-cases/care-coordination-assistant/requirement.md"
+      ],
+      "assertions": [
+        "Output is written to docs/use-cases/care-coordination-assistant/hlsa/hlsa.md (chain contract path)",
+        "A draw.io file exists and parses as XML with at least 2 diagram pages",
+        "Document includes context, container, sequence/data-flow and deployment diagrams in Mermaid",
+        "Every NFR-nn in the requirement appears in an NFR coverage table with a design answer or open question",
+        "Components or decisions reference FR/BR/NFR IDs (traceability)",
+        "Decisions recorded ADR-style with alternatives considered",
+        "EHR access is read-only and separated from write tools (book/refer), which sit behind human approval",
+        "Per-user OAuth with credentials from a vault; no shared service credentials for EHR/scheduling",
+        "Audit log of every tool call/decision is a named component",
+        "AI controls present: LLM gateway or equivalent, guardrails, eval pipeline, observability with token cost",
+        "Document header names the generating skill and its version"
+      ]
+    }
+  ]
+}
